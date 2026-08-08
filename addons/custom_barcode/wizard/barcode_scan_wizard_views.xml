@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ──────────────────────────────────────────────────────────────────────
+         Wizard line inline list sub-view
+    ────────────────────────────────────────────────────────────────────────── -->
+    <record id="view_barcode_scan_wizard_line_list" model="ir.ui.view">
+        <field name="name">barcode.scan.wizard.line.list</field>
+        <field name="model">barcode.scan.wizard.line</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="false" delete="false">
+                <field name="product_id" readonly="1"/>
+                <field name="product_barcode" optional="show"/>
+                <field name="qty_done"/>
+                <field name="uom_id" readonly="1" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ──────────────────────────────────────────────────────────────────────
+         Main Barcode Scan Wizard form view
+    ────────────────────────────────────────────────────────────────────────── -->
+    <record id="view_barcode_scan_wizard_form" model="ir.ui.view">
+        <field name="name">barcode.scan.wizard.form</field>
+        <field name="model">barcode.scan.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Barcode Scanner" class="o_barcode_scan_wizard">
+
+                <sheet>
+                    <!-- Hidden fields needed for view expressions -->
+                    <field name="scan_mode" invisible="1"/>
+                    <field name="last_success" invisible="1"/>
+                    <field name="last_message" invisible="1"/>
+                    <field name="picking_id" invisible="1"/>
+                    <field name="product_tmpl_id" invisible="1"/>
+                    <field name="product_variant_id" invisible="1"/>
+
+                    <!-- ── Mode / context header ─────────────────────────── -->
+                    <div class="o_barcode_header mb-3">
+                        <h2 class="o_barcode_title">
+                            <i class="fa fa-barcode me-2"/>
+                            <span invisible="scan_mode != 'picking'">Stock Picking Scan</span>
+                            <span invisible="scan_mode != 'inventory'">Inventory Adjustment Scan</span>
+                            <span invisible="scan_mode != 'product'">Product Barcode Scan</span>
+                        </h2>
+
+                        <!-- Picking context -->
+                        <div class="o_barcode_context_info" invisible="scan_mode != 'picking'">
+                            <span class="fw-bold me-1">Picking:</span>
+                            <field name="picking_name" class="o_field_highlight" readonly="1"/>
+                            <span class="ms-3 me-1">Status:</span>
+                            <field name="picking_state" widget="badge" readonly="1"/>
+                        </div>
+
+                        <!-- Inventory location selector -->
+                        <div class="o_barcode_context_info" invisible="scan_mode != 'inventory'">
+                            <label for="location_id" string="Location:" class="fw-bold me-2"/>
+                            <field name="location_id"
+                                   options="{'no_create': True}"
+                                   placeholder="Select location…"/>
+                        </div>
+
+                        <!-- Product barcode context -->
+                        <div class="o_barcode_context_info" invisible="scan_mode != 'product'">
+                            <span class="fw-bold me-1">Target Product:</span>
+                            <field name="product_name_display" class="o_field_highlight" readonly="1"/>
+                        </div>
+                    </div>
+
+                    <!-- ── Scan input area ────────────────────────────────── -->
+                    <div class="o_barcode_scan_area">
+                        <div class="o_barcode_input_row d-flex align-items-center gap-2">
+                            <field
+                                name="barcode_input"
+                                class="o_barcode_input_field flex-grow-1"
+                                placeholder="Scan or type barcode…"
+                                id="barcode_main_input"
+                                nolabel="1"/>
+                            <button
+                                name="action_process_barcode"
+                                type="object"
+                                string="Scan"
+                                class="btn btn-primary o_barcode_scan_btn"
+                                id="barcode_scan_trigger_btn"/>
+                        </div>
+
+                        <!-- ── Result feedback ───────────────────────────── -->
+                        <div class="o_barcode_result_box mt-2">
+                            <!-- Success feedback -->
+                            <div class="o_barcode_result o_barcode_success alert alert-success d-flex align-items-center gap-2"
+                                 invisible="not last_success or not last_message">
+                                <i class="fa fa-check-circle fa-lg"/>
+                                <div>
+                                    <strong><field name="last_product_id" readonly="1" nolabel="1"/></strong>
+                                    <br/>
+                                    <span><field name="last_message" readonly="1" nolabel="1"/></span>
+                                </div>
+                            </div>
+
+                            <!-- Error feedback -->
+                            <div class="o_barcode_result o_barcode_error alert alert-danger d-flex align-items-center gap-2"
+                                 invisible="last_success or not last_message">
+                                <i class="fa fa-times-circle fa-lg"/>
+                                <span><field name="last_message" readonly="1" nolabel="1"/></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Scanned items list (Picking / Inventory modes) ── -->
+                    <separator string="Scanned Items" invisible="scan_mode == 'product'"/>
+                    <field
+                        name="scan_line_ids"
+                        widget="one2many"
+                        nolabel="1"
+                        invisible="scan_mode == 'product'">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="product_id" readonly="1"/>
+                            <field name="product_barcode" optional="show"/>
+                            <field name="qty_done"/>
+                            <field name="uom_id" readonly="1" optional="show"/>
+                        </list>
+                    </field>
+
+                </sheet>
+
+                <!-- ── Footer actions ────────────────────────────────────── -->
+                <footer>
+                    <!-- Picking mode actions -->
+                    <button
+                        name="action_validate_picking"
+                        type="object"
+                        string="Validate Picking"
+                        class="btn btn-success"
+                        invisible="scan_mode != 'picking'"
+                        id="barcode_validate_picking_btn"/>
+
+                    <!-- Inventory mode actions -->
+                    <button
+                        name="action_apply_inventory"
+                        type="object"
+                        string="Apply Inventory"
+                        class="btn btn-success"
+                        invisible="scan_mode != 'inventory'"
+                        id="barcode_apply_inventory_btn"/>
+
+                    <button
+                        name="action_close"
+                        type="object"
+                        string="Close"
+                        class="btn btn-secondary"
+                        id="barcode_close_btn"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- ──────────────────────────────────────────────────────────────────────
+         Action to open the wizard standalone (optional menu access)
+    ────────────────────────────────────────────────────────────────────────── -->
+    <record id="action_barcode_scan_wizard" model="ir.actions.act_window">
+        <field name="name">Barcode Scanner</field>
+        <field name="res_model">barcode.scan.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_scan_mode': 'inventory'}</field>
+    </record>
+
+    <!-- ──────────────────────────────────────────────────────────────────────
+         Inventory menu item — Inventory > Operations > Scan Barcodes
+    ────────────────────────────────────────────────────────────────────────── -->
+    <menuitem
+        id="menu_stock_barcode_scan"
+        name="Scan Barcodes"
+        parent="stock.menu_stock_warehouse_mgmt"
+        action="action_barcode_scan_wizard"
+        sequence="99"
+        groups="stock.group_stock_user"/>
+
+</odoo>

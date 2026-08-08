@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Scan Barcode stat button on Product Template form view -->
+    <record id="product_template_form_view_barcode_button" model="ir.ui.view">
+        <field name="name">product.template.form.barcode.button</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button
+                    name="action_open_barcode_scan_product"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-barcode"
+                    id="product_template_barcode_scan_btn">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Scan</span>
+                        <span class="o_stat_text">Barcode</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Scan Barcode stat button on Product Variant form view -->
+    <record id="product_variant_form_view_barcode_button" model="ir.ui.view">
+        <field name="name">product.product.form.barcode.button</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button
+                    name="action_open_barcode_scan_product"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-barcode"
+                    id="product_variant_barcode_scan_btn">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Scan</span>
+                        <span class="o_stat_text">Barcode</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,33 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#   * base
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-02 00:00+0000\n"
+"PO-Revision-Date: 2026-06-02 00:00+0000\n"
+"Last-Translator: Antigravity\n"
+"Language-Team: Indonesian\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: base
+#: model:ir.model,name:base.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: base
+#: model:ir.model,name:base.model_res_users
+msgid "User"
+msgstr "Pengguna"
+
+#. module: base
+#: code:addons/base/models/res_partner.py:0
+#, python-format
+msgid "New Contact"
+msgstr "Kontak Baru"

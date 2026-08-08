@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Add a "Scan Barcodes" action button to the Inventory Adjustment list view
+        (stock.quant list, accessed from Inventory > Operations > Physical Inventory).
+    -->
+
+    <!-- Server action bound to stock.quant for the "Scan Barcodes" button -->
+    <record id="action_stock_quant_barcode_scan" model="ir.actions.server">
+        <field name="name">Scan Barcodes</field>
+        <field name="model_id" ref="stock.model_stock_quant"/>
+        <field name="binding_model_id" ref="stock.model_stock_quant"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'name': 'Scan Barcodes — Inventory Adjustment',
+    'type': 'ir.actions.act_window',
+    'res_model': 'barcode.scan.wizard',
+    'view_mode': 'form',
+    'target': 'new',
+    'context': {
+        'default_scan_mode': 'inventory',
+    },
+}
+        </field>
+    </record>
+
+</odoo>

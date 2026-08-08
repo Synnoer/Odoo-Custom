@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Inherit the Stock Picking form view to add:
+          1. A "Scan Barcodes" smart button (stat button) in the button box
+    -->
+    <record id="view_stock_picking_barcode_button" model="ir.ui.view">
+        <field name="name">stock.picking.barcode.button</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Smart button — only visible when picking is in progress -->
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button
+                    name="action_open_barcode_scan"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-barcode"
+                    invisible="state in ('done', 'cancel')"
+                    id="barcode_scan_button">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Scan</span>
+                        <span class="o_stat_text">Barcodes</span>
+                    </div>
+                </button>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

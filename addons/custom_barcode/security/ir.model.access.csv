@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_barcode_scan_wizard_user,barcode.scan.wizard user,model_barcode_scan_wizard,stock.group_stock_user,1,1,1,1
+access_barcode_scan_wizard_line_user,barcode.scan.wizard.line user,model_barcode_scan_wizard_line,stock.group_stock_user,1,1,1,1
+access_barcode_scan_wizard_manager,barcode.scan.wizard manager,model_barcode_scan_wizard,stock.group_stock_manager,1,1,1,1
+access_barcode_scan_wizard_line_manager,barcode.scan.wizard.line manager,model_barcode_scan_wizard_line,stock.group_stock_manager,1,1,1,1

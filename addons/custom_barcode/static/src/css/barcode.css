@@ -1,0 +1,138 @@
+/* ============================================================================
+   custom_barcode — Barcode Scanner UI Styles
+   Compatible with Odoo 17+ / Bootstrap 5
+   ============================================================================ */
+
+/* ── Wizard container ────────────────────────────────────────────────────── */
+.o_barcode_scan_wizard .modal-dialog {
+    max-width: 720px;
+}
+
+.o_barcode_scan_wizard .o_form_sheet {
+    padding: 1.5rem;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.o_barcode_header {
+    border-bottom: 2px solid var(--o-brand-primary, #017e84);
+    padding-bottom: 0.75rem;
+}
+
+.o_barcode_title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--o-brand-primary, #017e84);
+    margin-bottom: 0.4rem;
+}
+
+.o_barcode_context_info {
+    font-size: 0.9rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+/* ── Scan input area ─────────────────────────────────────────────────────── */
+.o_barcode_scan_area {
+    background: #f8fafc;
+    border: 2px dashed #b0cfe8;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.o_barcode_scan_area:focus-within {
+    border-color: var(--o-brand-primary, #017e84);
+    background: #eaf6f6;
+}
+
+.o_barcode_input_row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.o_barcode_input_field input,
+.o_barcode_input_field .o_field_char input {
+    font-size: 1.5rem !important;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    border: 2px solid #ced4da;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    width: 100%;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.o_barcode_input_field input:focus,
+.o_barcode_input_field .o_field_char input:focus {
+    border-color: var(--o-brand-primary, #017e84);
+    box-shadow: 0 0 0 3px rgba(1, 126, 132, 0.15);
+    outline: none;
+}
+
+.o_barcode_scan_btn {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    min-width: 90px;
+}
+
+/* ── Result feedback ─────────────────────────────────────────────────────── */
+.o_barcode_result {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    animation: o_barcode_flash 0.35s ease;
+}
+
+.o_barcode_success {
+    background: #d4edda;
+    border-color: #28a745;
+    color: #155724;
+}
+
+.o_barcode_error {
+    background: #f8d7da;
+    border-color: #dc3545;
+    color: #721c24;
+}
+
+@keyframes o_barcode_flash {
+    0%   { transform: scaleY(0.6); opacity: 0; }
+    60%  { transform: scaleY(1.05); }
+    100% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ── Scanned items list ──────────────────────────────────────────────────── */
+.o_barcode_scan_wizard .o_list_view {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.o_barcode_scan_wizard .o_list_view thead th {
+    background: #e9f5f5;
+    color: #017e84;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ── Stat button on picking form ─────────────────────────────────────────── */
+button#barcode_scan_button .o_stat_info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+button#barcode_scan_button .fa-barcode {
+    font-size: 1.4rem;
+    color: var(--o-brand-primary, #017e84);
+}
