@@ -1,0 +1,72 @@
+/* Custom Printout Global Report Styles (Indonesian Localization) */
+
+.custom_print_container {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    color: #2b2b2b;
+    line-height: 1.5;
+}
+
+/* Document Header & Title */
+.custom_report_header {
+    border-bottom: 2px solid #1a202c;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.custom_report_title {
+    font-weight: 700;
+    color: #1a202c;
+    letter-spacing: -0.5px;
+    font-size: 22px;
+}
+
+/* Reduced Logo Size for PDF Reports */
+.custom_report_header img,
+.custom_print_container img.company_logo {
+    max-height: 50px !important;
+    max-width: 140px !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+/* Table Design Enhancements */
+.table-custom-printout {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.table-custom-printout th {
+    background-color: #f7fafc;
+    color: #2d3748;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #cbd5e0;
+    padding: 8px 10px;
+}
+
+.table-custom-printout td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Totals Summary Box */
+.custom_totals_box {
+    background-color: #f8fafc;
+    border-radius: 6px;
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+}
+
+/* POS & General Footer Thank You Note */
+.custom_report_footer_note {
+    margin-top: 30px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e0;
+    text-align: center;
+    font-weight: 600;
+    color: #2d3748;
+}

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================================================================== -->
+    <!-- 1. CUSTOM INVOICE PRINTOUT (account.report_invoice_document)        -->
+    <!-- ==================================================================== -->
+    <template id="report_invoice_document_indonesia" inherit_id="account.report_invoice_document">
+
+        <!-- Add custom styling container wrapper to page body -->
+        <xpath expr="//div[hasclass('page')]" position="attributes">
+            <attribute name="class">page custom_print_container</attribute>
+        </xpath>
+
+        <!-- Wording & Design Change: Indonesian Document Header Title -->
+        <xpath expr="//h2" position="replace">
+            <div class="custom_report_header">
+                <h2 class="custom_report_title">
+                    <span t-if="o.move_type == 'out_invoice' and o.state == 'posted'">FAKTUR
+                        PENJUALAN</span>
+                    <span t-elif="o.move_type == 'out_invoice' and o.state == 'draft'">DRAFT FAKTUR
+                        PENJUALAN</span>
+                    <span t-elif="o.move_type == 'out_refund'">NOTA KREDIT PENJUALAN</span>
+                    <span t-elif="o.move_type == 'in_refund'">NOTA KREDIT PEMBELIAN</span>
+                    <span t-elif="o.move_type == 'in_invoice'">FAKTUR PEMBELIAN</span>
+                    <span t-if="o.name != '/'" t-field="o.name" />
+                </h2>
+            </div>
+        </xpath>
+
+        <!-- Layout Change: Enhance line items table classes while retaining original data bindings -->
+        <xpath expr="//table[hasclass('o_main_table')]" position="attributes">
+            <attribute name="class">table table-sm o_main_table table-custom-printout mb-4</attribute>
+        </xpath>
+
+    </template>
+
+
+    <!-- ==================================================================== -->
+    <!-- 2. CUSTOM DELIVERY SLIP PRINTOUT (stock.report_delivery_document)   -->
+    <!-- ==================================================================== -->
+    <template id="report_delivery_document_indonesia" inherit_id="stock.report_delivery_document">
+
+        <!-- Add custom print container wrapper -->
+        <xpath expr="//div[hasclass('page')]" position="attributes">
+            <attribute name="class">page custom_print_container</attribute>
+        </xpath>
+
+        <!-- Wording Change: Indonesian Surat Jalan title -->
+        <xpath expr="//h2" position="replace">
+            <div class="custom_report_header">
+                <h2 class="custom_report_title">
+                    <span>SURAT JALAN</span>
+                    <span t-field="o.name" />
+                </h2>
+            </div>
+        </xpath>
+
+    </template>
+
+
+    <!-- ==================================================================== -->
+    <!-- 3. CUSTOM SALES ORDER PRINTOUT (sale.report_saleorder_document)     -->
+    <!-- ==================================================================== -->
+    <template id="report_saleorder_document_indonesia" inherit_id="sale.report_saleorder_document">
+
+        <xpath expr="//div[hasclass('page')]" position="attributes">
+            <attribute name="class">page custom_print_container</attribute>
+        </xpath>
+
+        <!-- Wording Change: Indonesian Quotation / Sales Order title -->
+        <xpath expr="//h2" position="replace">
+            <div class="custom_report_header">
+                <h2 class="custom_report_title">
+                    <span t-if="env.context.get('proforma', False) or is_pro_forma">FAKTUR PRO-FORMA</span>
+                    <span t-elif="doc.state in ['draft','sent']">SURAT PENAWARAN HARGA</span>
+                    <span t-else="">PESANAN PENJUALAN</span>
+                    <span t-field="doc.name" />
+                </h2>
+            </div>
+        </xpath>
+
+    </template>
+
+
+    <!-- ==================================================================== -->
+    <!-- 4. CUSTOM POS SALE RECEIPT (point_of_sale.OrderReceipt)              -->
+    <!-- ==================================================================== -->
+    <template id="OrderReceipt_custom_indonesia" inherit_id="point_of_sale.OrderReceipt">
+
+        <!-- Smaller Logo Adjustment -->
+        <xpath expr="//img[contains(@class,'pos-receipt-logo') or contains(@class,'logo')]"
+            position="attributes">
+            <attribute name="style">max-height: 45px; max-width: 120px; width: auto; height: auto;
+                display: block; margin: 0 auto 8px auto;</attribute>
+        </xpath>
+
+        <!-- "Thank you for buying" Note at the end of POS sale receipt -->
+        <xpath expr="//div[hasclass('pos-receipt')]" position="inside">
+            <div class="pos-receipt-thank-you text-center">
+                <div>Hatur Nuhun!</div>
+                <div class="sub-note">Thank you for buying</div>
+            </div>
+        </xpath>
+
+    </template>
+
+</odoo>

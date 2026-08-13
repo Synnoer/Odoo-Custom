@@ -16,7 +16,7 @@ Features:
 - USB / keyboard barcode scanner support (detects rapid keypress + Enter)
 - Clean scan wizard with real-time feedback
     """,
-    'author': 'Custom',
+    'author': 'Synnoer',
     'website': '',
     'depends': ['stock'],
     'data': [

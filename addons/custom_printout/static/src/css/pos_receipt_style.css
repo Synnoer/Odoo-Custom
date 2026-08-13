@@ -1,0 +1,33 @@
+/* Custom POS Receipt Layout & Logo Styles */
+
+/* 1. Constrain Logo Size on POS Receipt (Smaller logo than default module) */
+.pos-receipt .pos-receipt-logo,
+.pos-receipt img.logo,
+.pos-receipt img,
+.pos-receipt-header img {
+    max-height: 45px !important;
+    max-width: 120px !important;
+    width: auto !important;
+    height: auto !important;
+    display: block !important;
+    margin: 0 auto 8px auto !important;
+    object-fit: contain !important;
+}
+
+/* 2. Custom "Thank you for buying" Note Styling at Bottom of POS Receipt */
+.pos-receipt-thank-you {
+    text-align: center !important;
+    font-weight: bold !important;
+    font-size: 13px !important;
+    margin-top: 14px !important;
+    padding-top: 8px !important;
+    border-top: 1px dashed #2b2b2b !important;
+    color: #1a202c !important;
+}
+
+.pos-receipt-thank-you .sub-note {
+    font-size: 11px !important;
+    font-weight: normal !important;
+    color: #4a5568 !important;
+    margin-top: 2px !important;
+}
